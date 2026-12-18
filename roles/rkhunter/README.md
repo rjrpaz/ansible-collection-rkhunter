@@ -23,6 +23,19 @@ update: false  # Only check status (default)
 update: true   # Update database if warnings found
 ```
 
+### Limiting CPU usage
+
+The scan runs with the lowest CPU priority (`nice -n 19`) and is capped with a
+systemd `CPUQuota`:
+
+```yaml
+# Maximum CPU the scan may use, as a percentage of ONE core
+rkhunter_cpu_quota: "25%"
+```
+
+Lower values make the scan take longer. Set it to `""` to remove the cap, for
+example on hosts without systemd.
+
 ### Variable Usage
 
 The role supports two ways to control its behavior:

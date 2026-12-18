@@ -6,6 +6,11 @@
 # When set to "yes": Update rkhunter database after status check if warnings found
 rkhunter_update_status: "no"
 
+# Maximum CPU the scan may use, as a percentage of ONE core (requires systemd)
+# "25%" is a quarter of one core; lower values make the scan take longer
+# Set to "" to run without a limit
+rkhunter_cpu_quota: "25%"
+
 # Alternative variable name for backwards compatibility
 # This variable is used when calling the role with the 'update' parameter
 # update: false  # Only check status (default)
