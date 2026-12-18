@@ -40,6 +40,15 @@ or using the dedicated variable:
 ansible-playbook -u username -i inventory playbooks/update_rkhunter.yml -e "rkhunter_update_status=yes" --limit 'server.example.com'
 ```
 
+### Limit CPU usage
+
+Scans are capped at 25% of one CPU core by default. Use `rkhunter_cpu_quota` to
+change the cap, or set it to an empty string to remove it:
+
+```bash
+ansible-playbook -u username -i inventory playbooks/update_rkhunter.yml -e "rkhunter_cpu_quota=50%"
+```
+
 ## Advanced Usage
 
 ### Custom Playbook

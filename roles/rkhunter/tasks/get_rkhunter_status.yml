@@ -1,5 +1,9 @@
 - name: "Get rkhunter status"
-  ansible.builtin.command: "/usr/bin/rkhunter --checkall --skip-keypress --nocolors --quiet --appendlog --cronjob --nocolors --novl --report-warnings-only"
+  ansible.builtin.command: >-
+    {{ ('systemd-run --scope --quiet -p CPUQuota=' ~ rkhunter_cpu_quota ~ ' --') if rkhunter_cpu_quota else '' }}
+    nice -n 19
+    /usr/bin/rkhunter --checkall --skip-keypress --nocolors --quiet
+    --appendlog --cronjob --novl --report-warnings-only
   become: true
   changed_when: false
   register: rkhunter_status

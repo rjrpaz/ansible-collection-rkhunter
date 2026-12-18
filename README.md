@@ -100,6 +100,10 @@ rkhunter_update_status: "no"
 # This variable is used when calling the role with the 'update' parameter
 update: false  # Only check status (default)
 update: true   # Update database if warnings found
+
+# Maximum CPU the scan may use, as a percentage of ONE core (requires systemd)
+# Set to "" to run without a limit
+rkhunter_cpu_quota: "25%"
 ```
 
 ### Variable Usage
@@ -107,12 +111,14 @@ update: true   # Update database if warnings found
 The role supports two ways to control its behavior:
 
 1. **Using `rkhunter_update_status`** (recommended):
+
    ```yaml
    rkhunter_update_status: "no"   # Only check status
    rkhunter_update_status: "yes"  # Update database if warnings found
    ```
 
 2. **Using `update`** (backwards compatibility):
+
    ```yaml
    update: false  # Only check status
    update: true   # Update database if warnings found
@@ -130,6 +136,7 @@ This collection is tested and supported on:
 ### System Requirements
 
 Ensure your target hosts meet these requirements:
+
 - Supported operating system (see above)
 - SSH access with sudo privileges
 - Python 3.6 or later
